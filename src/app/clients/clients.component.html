@@ -1,0 +1,67 @@
+<div *ngIf="modeEdition">
+  <h1>Modification Client</h1>
+  
+  <form #clientForm="ngForm" (ngSubmit)="validerFormulaire(clientForm)">
+    <table>   
+      <tr>
+        <td>Id:</td>
+        <td><input id="id" name="id" type="text" [(ngModel)]="clientCourant.id" required readonly /></td>
+      </tr>
+      
+      <tr>
+        <td>nom:</td>
+        <td><input type="text" name="nom" [(ngModel)]="clientCourant.nom" /></td>
+      </tr>
+      
+      <tr>
+        <td>prenom</td>
+        <td><input type="text" name="prenom" [(ngModel)]="clientCourant.prenom" /></td>
+      </tr>
+      <tr>
+        <td>email</td>
+        <td><input type="text" name="email" [(ngModel)]="clientCourant.email" /></td>
+      </tr>
+      <tr>
+        <td>telephone</td>
+        <td><input type="text" name="telephone" [(ngModel)]="clientCourant.telephone" /></td>
+      </tr>
+      <tr>
+        <td>
+          <input type="submit" value="Valider" [disabled]="!clientForm.form.valid" /> 
+        </td>
+      </tr>        
+    </table> 
+  </form>
+</div>
+
+<div> 
+  <h1>Liste des clients</h1>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th> <th>Nom</th><th>Prenom</th><th>Email</th><th>Téléphone</th><th colspan="2">Actions</th>
+      </tr>
+    </thead>
+    
+    <tbody>
+      <tr *ngFor="let c of clients">
+        <td>{{c.id}}</td>
+        <td>{{c.nom}}</td>
+        <td>{{c.prenom}}</td>
+        <td>{{c.email}}</td>
+        <td>{{c.telephone}}</td>
+        <td>  
+          <button (click)="editerClient(c)">
+            Editer
+          </button>
+        </td>
+        <td>  
+          <button (click)="deleteClient(c)">
+            Supprimer
+          </button>
+        </td>          
+      </tr>
+    </tbody>
+  </table> 
+</div>

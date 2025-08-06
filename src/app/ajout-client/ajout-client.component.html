@@ -1,0 +1,40 @@
+<div> 
+  <h1>Fiche Client</h1>
+  
+  <form #clientForm="ngForm" (ngSubmit)="validerFormulaire(clientForm)">
+    <table>   
+      <tr>
+        <td>id</td>
+        <td><input type="number" name="id" [(ngModel)]="nouveauClient.id" /></td>
+      </tr>
+      
+      <tr>
+        <td>Nom</td>
+        <td><input type="text" name="nom" [(ngModel)]="nouveauClient.nom" /></td>
+      </tr>
+      
+      <!-- Add more rows for other fields -->
+      <tr>
+        <td>Prenom</td>
+        <td><input type="text" name="prenom" [(ngModel)]="nouveauClient.prenom" /></td>
+      </tr>
+      
+      <tr>
+        <td>Email</td>
+        <td><input type="text" name="email" [(ngModel)]="nouveauClient.email" /></td>
+      </tr>
+      
+      <tr>
+        <td>Téléphone</td>
+        <td><input type="text" name="telephone" [(ngModel)]="nouveauClient.telephone" /></td>
+      </tr>
+      
+      <tr>
+        <td colspan="2" >  
+          <input type="submit" value="Ajouter" [disabled]="!clientForm.form.valid" /> 
+          <button type="button" (click)="clientForm.resetForm()">Effacer</button>
+        </td>
+      </tr>        
+    </table> 
+  </form>
+</div>

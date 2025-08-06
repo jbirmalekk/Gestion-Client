@@ -1,0 +1,17 @@
+<!-- Modify your navigation bar HTML -->
+<div class="navbar-container">
+  <nav>
+    <ul>
+      <li *ngFor="let action of actions">
+        <button
+          (click)="setActionCourante(action)"
+          [style.backgroundColor]="action === actionCourante ? ' black' : '#c7c3c3'"
+          routerLink="{{ action.route }}"
+        >
+          {{ action.titre }}
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>
+<router-outlet></router-outlet>
